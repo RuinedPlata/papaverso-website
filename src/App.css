@@ -28,25 +28,22 @@ html, body {
   width: 100%;
 }
 
-.section {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(120deg, #f7b733, #fc4a1a);
-  color: black;
-  text-align: center;
-  padding: 2rem;
-}
-w
-.section:nth-child(2) {
-  background: linear-gradient(120deg, #4facfe, #00f2fe);
-}
-
-.section:nth-child(3) {
-  background: linear-gradient(120deg, #43e97b, #38f9d7);
+.nosotros {
+    /* Ruta de la imagen */
+  background-image: url('./assets/fondo2.jpg');
+  /*Imagen cubra toda la pantalla*/
+  background-size: cover;
+  /*Imagen no se repite si la pantalla es grande*/
+  background-repeat: no-repeat;
+  /*Imagen fija al hacer scroll*/
+  background-attachment: fixed;
+  /*Centra la imagen*/
+  background-position: center;
+  /*Altura minima de la ventana*/
+  min-height: 100vh;
+  width: 100%;
 } 
+
 
 /* NAV BAR */
 
@@ -68,7 +65,7 @@ w
 
   display: flex;
   list-style: none;
-  gap: 10rem; /* Espacio entre los botones */
+  gap: 5rem; /* Espacio entre los botones */
   margin: 0;
   padding: 0;
 }
@@ -134,3 +131,49 @@ font-family: 'Hortensia', serif;
 
 }
 
+/* responsive design */
+
+@media (max-width: 768px) {
+  
+  /* 1. Reducir el título gigante */
+  .hero-title {
+    font-size: 5rem; /* Casi la mitad que en PC */
+    letter-spacing: 2px;
+  }
+
+  /* 2. Ajustar el texto pequeño */
+  .hero-text-small {
+    font-size: 2rem;
+  }
+
+  .hero-section {
+  padding-top: 80px;       /* Para evitar que la navbar fije oculte el contenido */
+  box-sizing: border-box;  /* Incluye padding en el height */
+  }
+
+  /* 3. Que la imagen ocupe más espacio en el ancho del celular */
+  .hero-image {
+    max-width: 100%; 
+  }
+
+  /* 4. Espaciado de la sección */
+  .hero-content {
+    gap: 1rem;
+    padding: 0 20px; /* Margen a los lados para que el texto no toque el borde */
+  }
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+
+  .nav-links {
+    gap: 1rem; /* Reducimos el espacio entre botones */
+  }
+
+  .nav-links a {
+    font-size: 0.9rem; /* Letra más pequeña para que quepan los 4 */
+  }
+
+  .icon-img {
+    width: 50px; /* Iconos más discretos */
+  }
+}

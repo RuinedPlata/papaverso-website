@@ -5,6 +5,8 @@ import papaImg from "@/assets/papa.png";
 import papaImg1 from "@/assets/papa1.png";
 import logo from "@/assets/nobgicono.png";
 import papitas from "@/assets/papasdecolor.png";
+import About from "@/components/About";
+
 
 
 import "./App.css";
@@ -12,6 +14,8 @@ import "./App.css";
 export default function App(){
 return( 
   <><div className="contenedor-principal">
+
+    {/* Inicio de la primera seccion */}
     <section id="inicio" className="hero-section">
 
     {/* Nav-Bar*/}
@@ -46,27 +50,20 @@ return(
           <img src={papitas} className="hero-image" />
           <p className="hero-text-small">Un universo de sabores</p>
         </div>
-
     </section>
-
-    
-
   </div>
- 
-  <div className="inicio">
-      <section id="nosotros" style={{ height: '100vh' }}>
-        <h2>Nuestra Historia</h2>
-      </section>
+  
 
-      <section id="menu" style={{ height: '100vh' }}>
-        <h2>El Menú</h2>
-      </section>
+ {/* Inicio de la segunda seccion "Nosotros" */}
+<section id="nosotros"> <About></About> </section>
 
-      <section id="contacto" style={{ height: '100vh' }}>
-        <h2>Contáctanos</h2>
-      </section>
+{/* Inicio de la tercera seccion "Menu" */}
+<section id="menu">  </section>
 
-    </div></>
+{/* Inicio de la cuarta seccion "Contacto" */}
+<section id="contacto"> </section>
+
+</>
 );
 
 
