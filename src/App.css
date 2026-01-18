@@ -1,0 +1,136 @@
+@font-face {
+  font-family: 'Hortensia';
+  src: url('./assets/Hortensia.ttf') format('truetype'); /* Ajusta el nombre del archivo */
+  font-weight: normal;
+  font-style: normal;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+/* Efecto de scroll suave para toda la página */
+  scroll-behavior: smooth;
+  font-family: sans-serif;
+}
+
+.contenedor-principal {
+  /* Ruta de la imagen */
+  background-image: url('./assets/fondoespacial.png');
+  /*Imagen cubra toda la pantalla*/
+  background-size: cover;
+  /*Imagen no se repite si la pantalla es grande*/
+  background-repeat: no-repeat;
+  /*Imagen fija al hacer scroll*/
+  background-attachment: fixed;
+  /*Centra la imagen*/
+  background-position: center;
+  /*Altura minima de la ventana*/
+  min-height: 100vh;
+  width: 100%;
+}
+
+.section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #f7b733, #fc4a1a);
+  color: black;
+  text-align: center;
+  padding: 2rem;
+}
+w
+.section:nth-child(2) {
+  background: linear-gradient(120deg, #4facfe, #00f2fe);
+}
+
+.section:nth-child(3) {
+  background: linear-gradient(120deg, #43e97b, #38f9d7);
+} 
+
+/* NAV BAR */
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Empuja los iconos a las orillas */
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: rgba(0, 0, 0, 0.5); /* Fondo semi-transparente */
+  color: white;
+  position: fixed; /* Se queda fija al hacer scroll */
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.nav-links {
+
+  display: flex;
+  list-style: none;
+  gap: 10rem; /* Espacio entre los botones */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ffcc00; /* Color papas fritas al pasar el mouse */
+  transform: scale(1.1); /* Hace que la palabra crezca un 10% al pasar el mouse */
+  display: inline-block; /* Necesario para que el transform funcione bien */
+}
+
+.icon-img {
+  width: 120px; /* Ajusta el tamaño de tus iconos */
+  height: auto;
+}
+
+/* Estilos para la sección de Inicio (Hero Section) */
+.hero-section {
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center;     /* Centra verticalmente */
+  min-height: 100vh;       /* Ocupa toda la altura de la ventana */
+  text-align: center;      /* Centra el texto dentro del contenedor */
+  color: white;            /* Color del texto */
+  padding-top: 150px;       /* Para evitar que la navbar fije oculte el contenido */
+  box-sizing: border-box;  /* Incluye padding en el height */
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column; /* Coloca los elementos uno debajo del otro */
+  align-items: center;    /* Centra los elementos individualmente */
+      /* Espacio entre los elementos (texto, imagen, texto) */
+}
+
+.hero-text-small {
+font-family: 'Hortensia', serif;
+  font-size: 3rem;
+  margin: 0;
+}
+
+.hero-title {
+  font-family: 'Hortensia', serif;
+  font-size: 7rem; /* Hortensia luce increíble en tamaños grandes */
+  font-weight: normal; 
+  margin: 0;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero-image {
+  max-width: 200%; /* Ajusta el tamaño de tu imagen */
+  height: auto;
+
+}
+

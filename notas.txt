@@ -1,0 +1,80 @@
+NPM RUN DEV - Se corre desde la terminal en la ubicacion
+del proyecto
+
+
+
+    
+    <nav className="fixed top-0 w-full backdrop-blur-md bg-black/30 z-50 flex justify-center gap-6 p-4">
+    <a href="#bienvenida" className="hover:text-yellow-300">Inicio</a>
+    <a href="#presentacion" className="hover:text-yellow-300">Acerca de nosotros</a>
+    <a href="#contacto" className="hover:text-yellow-300">Menu</a>
+    <a href="#contacto" className="hover:text-yellow-300">Contacto</a>
+    </nav>
+
+    {/* Seccion de bienvenida */}
+    
+    <section id="bienvenida" className="h-screen flex flex-col justify-center items-center bg-gradient-to-br from-yellow-400 to-orange-500">
+      
+      {/* Texto central de bienvenida */}
+      <motion.h1
+      initial = { { opacity: 0, y: -40}}
+      whileInView = { { opacity: 1, y: 0}}
+      transition = { { duration: 0.8}}
+      className="text-5xl font-bold mb-6" 
+      >
+        Bienvenido a Papaverso! 🥔
+      <p className="text-lg text-white">Las mejores papas de la galaxia 🌌</p>
+      </motion.h1>
+
+
+      <div className="relative w-full flex items-center justify-center overflow-hidden">
+        {/* Papas animadas */}
+        <motion.img
+          src={papaImg}
+          alt="Papa"
+          className="absolute bottom-[-100px] left-[-100px] w-40 rotate-[-20deg]"
+          initial = { { x: -200, y:200, opacity: 0 }}
+          animate = { { x: 0, y: 0, opacity: 1 }}
+          transition = { { duration: 1.5, delay: 0.5, type: "spring" }}
+        />
+        <motion.img
+          src={papaImg}
+          alt="Papa"
+          className="absolute bottom-[-150px] left-[-50px] w-32 rotate-[15deg]"
+          initial = { { x: -200, y:200, opacity: 0 }}
+          animate = { { x: 50, y: -50, opacity: 1 }}
+          transition = { { duration: 1.5, delay: 0.8, type: "spring" }}
+        />
+
+      </div>
+    </section>
+
+    {/* Seccion de presentacion */}
+    <section id="presentacion" className="h-screen flex flex-col justify-center items-center bg-gradient-to-br from-blue-400 to-cyan-500 px-8 text-center">
+      <motion.div
+      initial = { { opacity: 0, x: -100 }}
+      whileInView= { { opacity: 1, x:0 }}
+      transition = { { duration: 0.8 }}
+      >
+        <h2 className="text-4xl font-bold mb-4">Nuestra Historia</h2>
+        <p className="text-lg max-w-xl">Empezamos a hacer papas porque a la Ceo Jamie se le antojaron xdddd</p>
+      </motion.div>
+    </section>
+
+    {/* Seccion datos de contacto */}
+    <section id="contacto" className="h-screen flex flex-col justify-center items-center bg-gradient-to-br from-green-400 to-teal-500 px-8 text-center">
+      <motion.div
+      initial = { { opacity: 0, scale: 0.8 }}
+      whileInView = { { opacity: 1, scale:1 } }
+      transition = { { duration: 0.8 }}
+      >
+        <h2 className="text-4xl font-bold mb-4"> Contáctanos </h2>
+        <p className="text-lg">📍 Puerta de Oyamel 142</p>
+        <p className="text-lg">📍 Queretaro</p>
+        <p className="text-lg">📞 5614906927</p>
+        <p className="text-lg">📞 5614887830</p>
+        <p className="text-lg">📧 papaverso@gmail.com</p>
+        <p className="text-lg">🌐 instagram: @PAPAVERSOQRO </p>
+
+      </motion.div>
+    </section>
