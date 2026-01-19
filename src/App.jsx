@@ -7,7 +7,7 @@ import logo from "@/assets/nobgicono.png";
 import papitas from "@/assets/papasdecolor.png";
 import About from "@/components/About";
 import Menu from "@/components/Menu";
-
+import Contact from "@/components/Contact";
 
 
 import "./App.css";
@@ -62,7 +62,7 @@ return(
 <section id="menu"> <Menu> </Menu> </section>
 
 {/* Inicio de la cuarta seccion "Contacto" */}
-<section id="contacto">  </section>
+<section id="contacto"> <Contact> </Contact>  </section>
 
 </>
 );
