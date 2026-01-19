@@ -6,6 +6,7 @@ import papaImg1 from "@/assets/papa1.png";
 import logo from "@/assets/nobgicono.png";
 import papitas from "@/assets/papasdecolor.png";
 import About from "@/components/About";
+import Menu from "@/components/Menu";
 
 
 
@@ -58,10 +59,10 @@ return(
 <section id="nosotros"> <About></About> </section>
 
 {/* Inicio de la tercera seccion "Menu" */}
-<section id="menu">  </section>
+<section id="menu"> <Menu> </Menu> </section>
 
 {/* Inicio de la cuarta seccion "Contacto" */}
-<section id="contacto"> </section>
+<section id="contacto">  </section>
 
 </>
 );

@@ -1,0 +1,129 @@
+@font-face {
+  font-family: 'Hortensia';
+  src: url('../assets/Hortensia.ttf') format('truetype'); /* Ajusta el nombre del archivo */
+  font-weight: normal;
+  font-style: normal;
+}
+
+.menu {
+  padding: 8rem 1.5rem;
+  color: #fff;
+      /* Ruta de la imagen */
+  background-image: url('../assets/fondopapaversodesenfocado.png');
+  /*Imagen cubra toda la pantalla*/
+  background-size: cover;
+  /*Imagen no se repite si la pantalla es grande*/
+  background-repeat: no-repeat;
+  /*Imagen fija al hacer scroll*/
+  background-attachment: fixed;
+  /*Centra la imagen*/
+  background-position: center;
+  /*Altura minima de la ventana*/
+  min-height: 100vh;
+  width: 100%;
+  
+  
+}
+
+.menu-title {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 3rem;
+  font-weight: 700;
+}
+
+.menu-card {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+  display: grid;
+  gap: 1.8rem;
+  background: #11182b;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.menu-info {
+  padding: 1.8rem;
+}
+
+.menu-info h3 {
+  font-family: 'Hortensia', serif;
+  font-weight: normal; 
+  margin: 0;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.menu-info ul {
+  font-family: 'Hortensia', serif;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.7;
+  color: white;
+  margin-bottom: 0.2rem;
+  font-weight: 700; 
+}
+
+.menu-info li {
+  font-family: 'Hortensia', serif;
+  font-size: 1.5rem;
+  margin: 0;
+  line-height: 1.7;
+  color: white;
+  margin-bottom: 0.3rem;
+  font-weight: 300; 
+}
+
+.prices span {
+  display: block;
+  font-family: 'Hortensia', serif;
+  font-size: 1.5rem;
+  margin: 0;
+  line-height: 1.7;
+  color: white;
+  margin-bottom: 0.3rem;
+  font-weight: 700; 
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+  .menu-card {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .menu-card.reverse {
+    direction: rtl;
+  }
+
+  .menu-card.reverse .menu-info {
+    direction: ltr;
+  }
+
+  .menu-card img {
+    height: 100%;
+  }
+}
+
+.menu-card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
