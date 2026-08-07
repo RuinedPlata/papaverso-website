@@ -16,8 +16,9 @@ export default function Contact() {
         <div className="contact-info">
 
           <a
-            href="https://wa.me/525614887830"
+            href="https://wa.me/525614906927?text=Hola,%20quiero%20hacer%20un%20pedido"
             target="_blank"
+            rel="noreferrer"
             className="whatsapp-main"
           >
             💬 Pedir por WhatsApp

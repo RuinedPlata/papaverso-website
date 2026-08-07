@@ -12,20 +12,42 @@ html, body {
   font-family: sans-serif;
 }
 
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-16px);
+    opacity: 0.6;
+  }
+}
+
+.particle {
+  animation: floatParticle 6s ease-in-out infinite;
+}
+
 .contenedor-principal {
-  /* Ruta de la imagen */
-  background-image: url('./assets/fondoespacial.png');
-  /*Imagen cubra toda la pantalla*/
-  background-size: cover;
-  /*Imagen no se repite si la pantalla es grande*/
-  background-repeat: no-repeat;
-  /*Imagen fija al hacer scroll*/
-  background-attachment: fixed;
-  /*Centra la imagen*/
-  background-position: center;
-  /*Altura minima de la ventana*/
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
-  width: 100%;
+}
+
+.contenedor-principal::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background-image: url('./assets/fondoespacial.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(12px);
+  transform: scale(1.05);
+  z-index: -1;
+}
+
+.sectioninicio{
+margin-top: 2rem;
 }
 
 .nosotros {
@@ -47,50 +69,7 @@ html, body {
 
 /* NAV BAR */
 
-.navbar {
-  display: flex;
-  justify-content: space-between; /* Empuja los iconos a las orillas */
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: rgba(0, 0, 0, 0.5); /* Fondo semi-transparente */
-  color: white;
-  position: fixed; /* Se queda fija al hacer scroll */
-  top: 0;
-  width: 100%;
-  z-index: 1000;
-  box-sizing: border-box;
-}
 
-.nav-links {
-
-  display: flex;
-  list-style: none;
-  gap: 5rem; /* Espacio entre los botones */
-  margin: 0;
-  padding: 0;
-}
-
-.nav-links a {
-  font-size: 1.25rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  transition: color 0.3s;
-}
-
-.nav-links a:hover {
-  color: #ffcc00; /* Color papas fritas al pasar el mouse */
-  transform: scale(1.1); /* Hace que la palabra crezca un 10% al pasar el mouse */
-  display: inline-block; /* Necesario para que el transform funcione bien */
-}
-
-.icon-img {
-  width: 120px; /* Ajusta el tamaño de tus iconos */
-  height: auto;
-}
 
 /* Estilos para la sección de Inicio (Hero Section) */
 .hero-section {
@@ -134,6 +113,10 @@ font-family: 'Hortensia', serif;
 /* responsive design */
 
 @media (max-width: 768px) {
+
+  .sectioninicio{
+margin-top: 2rem;
+}
   
   /* 1. Reducir el título gigante */
   .hero-title {
@@ -161,19 +144,5 @@ font-family: 'Hortensia', serif;
     gap: 1rem;
     padding: 0 20px; /* Margen a los lados para que el texto no toque el borde */
   }
-  .navbar {
-    padding: 0.8rem 1rem;
-  }
-
-  .nav-links {
-    gap: 1rem; /* Reducimos el espacio entre botones */
-  }
-
-  .nav-links a {
-    font-size: 0.9rem; /* Letra más pequeña para que quepan los 4 */
-  }
-
-  .icon-img {
-    width: 50px; /* Iconos más discretos */
-  }
+  
 }
