@@ -6,15 +6,13 @@ export default function Contact() {
     <section className="contact" id="contact">
       <h2>Haz tu pedido en segundos</h2>
       <p className="contact-subtitle">
-        Escríbenos por WhatsApp o visítanos.  
-        Estamos listos para llevarte al universo del sabor.
+        Escríbenos por WhatsApp o visítanos. Estamos listos para llevarte al
+        universo del sabor.
       </p>
 
       <div className="contact-container">
-
         {/* INFO */}
         <div className="contact-info">
-
           <a
             href="https://wa.me/525614906927?text=Hola,%20quiero%20hacer%20un%20pedido"
             target="_blank"
@@ -27,9 +25,15 @@ export default function Contact() {
           <img src={qr} alt="QR WhatsApp" className="qr" />
 
           <div className="contact-data">
-            <p><strong>📞 Teléfono: </strong>  +52 5614887830</p>
-            <p><strong>📍 Dirección:</strong> Puertas de oyamel #142</p>
-            <p><strong>✉️ Correo:</strong> papaversoqro@gmail.com</p>
+            <p>
+              <strong>📞 Teléfono: </strong> +52 5614887830
+            </p>
+            <p>
+              <strong>📍 Dirección:</strong> Puertas de oyamel #142
+            </p>
+            <p>
+              <strong>✉️ Correo:</strong> papaversoqro@gmail.com
+            </p>
             <p>
               <strong>📸 Instagram:</strong>{" "}
               <a href="https://instagram.com/papaversoqro" target="_blank">
@@ -47,7 +51,6 @@ export default function Contact() {
             loading="lazy"
           />
         </div>
-
       </div>
     </section>
   );

@@ -1,19 +1,41 @@
 @font-face {
-  font-family: 'Hortensia';
-  src: url('./assets/Hortensia.ttf') format('truetype'); /* Ajusta el nombre del archivo */
+  font-family: "Hortensia";
+  src: url("./assets/Hortensia.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
-html, body {
+
+html,
+body {
   margin: 0;
   padding: 0;
-/* Efecto de scroll suave para toda la página */
   scroll-behavior: smooth;
-  font-family: sans-serif;
 }
 
+/* Fondo principal del hero */
+.contenedor-principal {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.contenedor-principal::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background-image: url("./assets/fondoespacial.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(12px);
+  transform: scale(1.05);
+  z-index: -1;
+}
+
+/* Partículas flotantes */
 @keyframes floatParticle {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
     opacity: 0.25;
   }
@@ -27,122 +49,15 @@ html, body {
   animation: floatParticle 6s ease-in-out infinite;
 }
 
-.contenedor-principal {
-  position: relative;
-  overflow: hidden;
-  min-height: 100vh;
-}
-
-.contenedor-principal::before {
-  content: "";
-  position: absolute;
-  inset: -15%;
-  background-image: url('./assets/fondoespacial.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: blur(12px);
-  transform: scale(1.05);
-  z-index: -1;
-}
-
-.sectioninicio{
-margin-top: 2rem;
-}
-
-.nosotros {
-    /* Ruta de la imagen */
-  background-image: url('./assets/fondo2.jpg');
-  /*Imagen cubra toda la pantalla*/
-  background-size: cover;
-  /*Imagen no se repite si la pantalla es grande*/
-  background-repeat: no-repeat;
-  /*Imagen fija al hacer scroll*/
-  background-attachment: fixed;
-  /*Centra la imagen*/
-  background-position: center;
-  /*Altura minima de la ventana*/
-  min-height: 100vh;
-  width: 100%;
-} 
-
-
-/* NAV BAR */
-
-
-
-/* Estilos para la sección de Inicio (Hero Section) */
-.hero-section {
-  display: flex;
-  justify-content: center; /* Centra horizontalmente */
-  align-items: center;     /* Centra verticalmente */
-  min-height: 100vh;       /* Ocupa toda la altura de la ventana */
-  text-align: center;      /* Centra el texto dentro del contenedor */
-  color: white;            /* Color del texto */
-  padding-top: 150px;       /* Para evitar que la navbar fije oculte el contenido */
-  box-sizing: border-box;  /* Incluye padding en el height */
-}
-
-.hero-content {
-  display: flex;
-  flex-direction: column; /* Coloca los elementos uno debajo del otro */
-  align-items: center;    /* Centra los elementos individualmente */
-      /* Espacio entre los elementos (texto, imagen, texto) */
-}
-
-.hero-text-small {
-font-family: 'Hortensia', serif;
-  font-size: 3rem;
-  margin: 0;
-}
-
-.hero-title {
-  font-family: 'Hortensia', serif;
-  font-size: 7rem; /* Hortensia luce increíble en tamaños grandes */
-  font-weight: normal; 
-  margin: 0;
-  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-}
-
-.hero-image {
-  max-width: 200%; /* Ajusta el tamaño de tu imagen */
-  height: auto;
-
-}
-
-/* responsive design */
-
-@media (max-width: 768px) {
-
-  .sectioninicio{
-margin-top: 2rem;
-}
-  
-  /* 1. Reducir el título gigante */
-  .hero-title {
-    font-size: 5rem; /* Casi la mitad que en PC */
-    letter-spacing: 2px;
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
 
-  /* 2. Ajustar el texto pequeño */
-  .hero-text-small {
-    font-size: 2rem;
-  }
-
-  .hero-section {
-  padding-top: 80px;       /* Para evitar que la navbar fije oculte el contenido */
-  box-sizing: border-box;  /* Incluye padding en el height */
-  }
-
-  /* 3. Que la imagen ocupe más espacio en el ancho del celular */
-  .hero-image {
-    max-width: 100%; 
-  }
-
-  /* 4. Espaciado de la sección */
-  .hero-content {
-    gap: 1rem;
-    padding: 0 20px; /* Margen a los lados para que el texto no toque el borde */
-  }
-  
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards;
 }

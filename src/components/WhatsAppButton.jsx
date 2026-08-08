@@ -1,7 +1,7 @@
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp } from "react-icons/fa";
 
 export default function WhatsAppButton() {
-  const phone = '525614906927'; // tu número real
+  const phone = "525614906927"; // tu número real
 
   return (
     <a

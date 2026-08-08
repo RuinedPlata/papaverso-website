@@ -1,13 +1,6 @@
-@font-face {
-  font-family: 'Hortensia';
-  src: url('../assets/Hortensia.ttf') format('truetype'); /* Ajusta el nombre del archivo */
-  font-weight: normal;
-  font-style: normal;
-}
-
 .about {
-    /* Ruta de la imagen */
-  background-image: url('../assets/fondo2.jpg');
+  /* Ruta de la imagen */
+  background-image: url("../assets/fondo2.jpg");
   /*Imagen cubra toda la pantalla*/
   background-size: cover;
   /*Imagen no se repite si la pantalla es grande*/
@@ -26,8 +19,8 @@
   margin: 0 auto;
   display: grid;
   gap: 2.5rem;
-  padding-top: 80px;       /* Para evitar que la navbar fije oculte el contenido */
-  box-sizing: border-box;  /* Incluye padding en el height */  
+  padding-top: 80px; /* Para evitar que la navbar fije oculte el contenido */
+  box-sizing: border-box; /* Incluye padding en el height */
 }
 
 /* IMAGEN */
@@ -35,15 +28,15 @@
   width: 100%;
   border-radius: 18px;
   object-fit: cover;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
 /* TEXTO */
 .about-content h2 {
-  font-family: 'Hortensia', serif;
-  font-weight: normal; 
+  font-family: "Hortensia", serif;
+  font-weight: normal;
   margin: 0;
-  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
   font-size: 3rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -51,13 +44,13 @@
 }
 
 .about-content p {
-  font-family: 'Hortensia', serif;
+  font-family: "Hortensia", serif;
   font-size: 1rem;
   margin: 0;
   line-height: 1.7;
   color: white;
   margin-bottom: 2rem;
-  font-weight: 700; 
+  font-weight: 700;
 }
 
 /* FEATURES */
@@ -67,7 +60,7 @@
 }
 
 .about-features div {
-  font-family: 'Hortensia', serif;
+  font-family: "Hortensia", serif;
   font-size: 1.2rem;
   margin: 0;
   line-height: 1.7;
@@ -76,20 +69,50 @@
   padding: 0.9rem 1.2rem;
   border-radius: 12px;
   font-weight: 700;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
 /* DESKTOP */
 @media (min-width: 768px) {
+  .about {
+  /* Ruta de la imagen */
+  background-image: url("../assets/fondo2.jpg");
+  /*Imagen cubra toda la pantalla*/
+  background-size: cover;
+  /*Imagen no se repite si la pantalla es grande*/
+  background-repeat: no-repeat;
+  /*Imagen fija al hacer scroll*/
+  background-attachment: fixed;
+  /*Centra la imagen*/
+  background-position: center;
+  /*Altura minima de la ventana*/
+  min-height: 100vh;
+  width: 100%;
+}
   .about-container {
     grid-template-columns: 1fr 1fr;
-    align-items: center;
-    padding-top: 170px;       /* Para evitar que la navbar fije oculte el contenido */
-    box-sizing: border-box;  /* Incluye padding en el height */   
+    display: grid;
+    justify-content: space-between;
+    padding-top: 18rem; /* Para evitar que la navbar fije oculte el contenido */
+    gap: 20rem;
   }
 
+  .about-image img {
+  min-height: 600px;
+  width: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
   .about-content h2 {
+    color: white;
     font-size: 2.4rem;
+    text-shadow: 
+    -1px -1px 0 #000,  
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
   }
 
   .about-content p {
@@ -98,18 +121,5 @@
 
   .about-features {
     grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.fade-in {
-  opacity: 0;
-  transform: translateY(25px);
-  animation: fadeUp 0.9s ease forwards;
-}
-
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

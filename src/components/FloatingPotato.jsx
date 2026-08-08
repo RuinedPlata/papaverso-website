@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
-import floatingPotatoImg from '@/assets/papaversa.png';
-import './FloatingPotato.css';
+import { motion } from "framer-motion";
+import floatingPotatoImg from "@/assets/papaversa.png";
+import "./FloatingPotato.css";
 export default function FloatingPotato() {
   return (
     <motion.img
@@ -14,7 +14,7 @@ export default function FloatingPotato() {
       transition={{
         duration: 4,
         repeat: Infinity,
-        ease: 'easeInOut',
+        ease: "easeInOut",
       }}
     />
   );

@@ -5,7 +5,6 @@ export default function About() {
   return (
     <section className="about" id="about">
       <div className="about-container">
-
         <div className="about-image">
           <img src={papitas} alt="Papas premium artesanales" />
         </div>
@@ -26,7 +25,6 @@ export default function About() {
             <div>⭐ Calidad premium</div>
           </div>
         </div>
-
       </div>
     </section>
   );
