@@ -34,7 +34,7 @@
   margin-bottom: 0.5rem;
   color: white;
   text-align: center;
-  margin-top: 0.9rem;
+  margin-top: 8rem;
 }
 
 .contact-subtitle {
@@ -49,18 +49,20 @@
 }
 
 .contact-container {
-  max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
   display: grid;
-  gap: 3rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
   margin-top: 3rem;
+  align-items: left;
 }
 
 /* INFO */
 .contact-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: left;
   gap: 1.5rem;
 }
 
@@ -111,22 +113,28 @@
 /* MAPA */
 .contact-map iframe {
   width: 100%;
-  height: 320px;
+  height: 100%;
   border: none;
   border-radius: 18px;
   box-shadow: 0 20px 50px rgba(0,0,0,0.6);
 }
 
 
-/* DESKTOP */
-@media (min-width: 768px) {
+/* mobile */
+@media (max-width: 1000px) {
   .contact-container {
-    grid-template-columns: 1fr 1fr;
-    text-align: left;
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    box-sizing: border-box;
+    align-items: left;
+    height: auto;
+    min-height: auto;
+    gap: 2rem;
   }
 
   .contact-info {
-    align-items: flex-start;
+    align-items: center;
   }
 
   .contact {

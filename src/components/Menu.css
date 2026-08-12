@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Didot";
+  src: url("../assets/Didot.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
 .menu {
   padding: 8rem 1.5rem;
   color: #fff;
@@ -15,23 +21,32 @@
   min-height: 100vh;
   width: 100%;
 }
-
 .menu-title {
+  font-family: "Didot", serif;
   text-align: center;
-  font-size: 2.4rem;
+  margin-top: 8rem;
   margin-bottom: 3rem;
+  font-weight: normal;
+  font-size: 5rem;
   font-weight: 700;
+  color: white;
+  text-shadow:
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    2px 2px 0 #000;
 }
-
 .menu-card {
-  max-width: 1100px;
+  position: relative;
+  max-width: 1000px;
+
   margin: 0 auto 3rem;
   display: grid;
   gap: 1.8rem;
-  background: rgba(17, 24, 39, 0.75);
+  background: rgba(17, 24, 39, 0.72);
   border: 1px solid rgba(250, 204, 21, 0.08);
   backdrop-filter: blur(10px);
-  border-radius: 24px;
+  border-radius: 28px;
   overflow: hidden;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
   transition:
@@ -39,81 +54,103 @@
     box-shadow 0.35s ease,
     border-color 0.35s ease;
 }
-
-.menu-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(250, 204, 21, 0.35);
-  box-shadow: 0 30px 70px rgba(250, 204, 21, 0.12);
+.menu-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(250, 204, 21, 0.7),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
-
+.menu-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(250, 204, 21, 0.35);
+  box-shadow: 0 32px 70px rgba(250, 204, 21, 0.12);
+}
+.menu-card:hover::before {
+  opacity: 1;
+}
 .menu-card img {
   width: 100%;
-  height: 240px;
+  height: auto;
+  max-height: 500px;
   object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
 }
-
+.menu-card:hover img {
+  transform: scale(1.05);
+}
+.menu-container {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  padding: 0.6rem;
+}
 .menu-info {
-  padding: 1.8rem;
-}
-
-.menu-info h3 {
-  font-family: "Hortensia", serif;
-  font-weight: normal;
-  margin: 0;
-  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  font-family: "Didot", serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   font-size: 3rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: white;
+  text-shadow:
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    2px 2px 0 #000;
+  width: 100%;
 }
-
-.menu-info ul {
-  font-family: "Hortensia", serif;
-  font-size: 1rem;
-  margin: 0;
-  line-height: 1.7;
-  color: white;
-  margin-bottom: 0.2rem;
-  font-weight: 700;
-}
-
 .menu-info li {
-  font-family: "Hortensia", serif;
+  font-family: "Didot", serif;
   font-size: 1.5rem;
-  margin: 0;
-  line-height: 1.7;
-  color: white;
-  margin-bottom: 0.3rem;
   font-weight: 300;
-}
-
-.prices span {
-  display: block;
-  font-family: "Hortensia", serif;
-  font-size: 1.5rem;
-  margin: 0;
-  line-height: 1.7;
   color: white;
-  margin-bottom: 0.3rem;
+}
+.prices {
+  font-family: "Didot", serif;
+  font-size: 1.5rem;
   font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+.prices span {
+  font-family: "Didot", serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: white;
+
+  text-shadow:
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    2px 2px 0 #000;
 }
 
-/* DESKTOP */
-@media (min-width: 768px) {
-  .menu-card {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+@media (max-width: 640px) {
+  .menu-card img {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
   }
-
-  .menu-card.reverse {
-    direction: rtl;
-  }
-
-  .menu-card.reverse .menu-info {
-    direction: ltr;
-  }
-
+}
+/* @media (min-width: 768px) {
   .menu-card img {
     height: 100%;
+    min-height: 340px;
   }
-}
+} */

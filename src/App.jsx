@@ -12,19 +12,19 @@ import TopBar from "@/components/TopBar";
 import FloatingPotato from "@/components/FloatingPotato";
 import FadeInSection from "@/components/FadeInSection";
 import NavBar from "@/components/NavBar";
-import NavbarWrapper from "@/components/NavbarWrapper";
+import NavbarWrapper from "@/components/NavbarWrapper"; 
 import "./App.css";
 
 export default function App() {
   return (
     <>
       <header className="fixed top-0 left-0 z-50 w-full">
-        <NavbarWrapper>
+        
           <TopBar />
           <div className="bg-black/70 backdrop-blur-md border-b border-white/10">
             <NavBar />
           </div>
-        </NavbarWrapper>
+        
       </header>
 
       <WhatsAppButton />

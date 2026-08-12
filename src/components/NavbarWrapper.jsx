@@ -1,4 +1,4 @@
-export default function NavbarWrapper({ children }) {
+ export default function NavbarWrapper({ children }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -18,4 +18,4 @@ export default function NavbarWrapper({ children }) {
       {children}
     </div>
   );
-}
+} 
