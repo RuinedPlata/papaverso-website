@@ -14,7 +14,7 @@ export default function TopBar() {
         {/* Teléfono */}
         <a
           href="tel:+524421234567"
-          className="flex items-center gap-1 sm:gap-2 whitespace-nowrap transition hover:text-yellow-300"
+          className="flex items-center gap-1 sm:gap-2 whitespace-nowrap transition hover:text-primary"
         >
           <Phone size={14} className="shrink-0" />
           <span>442 123 4567</span>

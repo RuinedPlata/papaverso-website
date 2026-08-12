@@ -1,27 +1,50 @@
 .potato {
+  /* Desactiva todas las interacciones del cursor (como clics o selección), haciendo que los eventos de mouse "atraviesen" el elemento */
   pointer-events: none;
+  /* Posiciona el elemento de forma absoluta respecto a su contenedor padre más cercano que tenga una posición definida (como relative o absolute) */
   position: absolute;
+  /* Ubica el borde derecho de la papa despegado -8vw (haciendo que sobresalga ligeramente hacia afuera de la pantalla) */
   right: -8vw;
+  /* Posiciona el elemento a una distancia vertical del 18% de la altura total de la ventana (vh) desde arriba */
   top: 18vh;
+  /* Define el ancho del elemento adaptándose de forma fluida al 42% del ancho de la ventana (vw) */
   width: 42vw;
+  /* Establece un límite máximo de ancho de 320 píxeles para que no crezca demasiado en pantallas medianas */
   max-width: 320px;
+  /* Aplica una sombra paralela basada en la forma real (alfa) de la imagen, con 25px de desenfoque y un color negro semitransparente */
   filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.25));
 }
 
+/* ----------------------------------------- */
+/* Media Query para pantallas desde 640px en adelante (Tablets / Móviles grandes) */
+/* ----------------------------------------- */
+
 @media (min-width: 640px) {
   .potato {
+    /* Ajusta la posición derecha a -2vw para acercarla más al borde */
     right: -2vw;
+    /* Mueve ligeramente el elemento hacia abajo situándolo al 22% de la altura de la ventana */
     top: 22vh;
+    /* Reduce el ancho relativo al 28% del ancho de la pantalla */
     width: 28vw;
+    /* Incrementa el límite máximo de ancho permitido a 380 píxeles */
     max-width: 380px;
   }
 }
 
+/* ----------------------------------------- */
+/* Media Query para pantallas desde 1024px en adelante (Escritorio / Laptops) */
+/* ----------------------------------------- */
+
 @media (min-width: 1024px) {
   .potato {
+    /* Coloca la papa con un margen interior positivo de 2vw dentro del contenedor */
     right: 2vw;
+    /* Sitúa el elemento a una altura del 20% desde la parte superior de la pantalla */
     top: 20vh;
+    /* Ajusta el ancho fluido al 24% del ancho total de la ventana */
     width: 24vw;
+    /* Permite que crezca hasta un tamaño máximo de 460 píxeles en monitores grandes */
     max-width: 460px;
   }
 }

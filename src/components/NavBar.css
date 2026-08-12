@@ -1,97 +1,158 @@
 .navbar {
-  display: flex; 
+  /* Activa el modelo de diseño flexible (Flexbox) */
+  display: flex;
+  /* Distribuye los elementos hijos dejando el máximo espacio posible entre ellos (separando extremos) */
   justify-content: space-between;
+  /* Centra los elementos verticalmente dentro de la barra de navegación */
   align-items: center;
+  /* Añade un relleno interno de 0.9rem arriba/abajo y 1.5rem a los lados */
   padding: 0.9rem 1.5rem;
-  color: white;
-  width: 100%; 
+  /* Establece el color del texto usando una variable global del sistema */
+  color: var(--foreground);
+  /* Hace que la barra ocupe el 100% del ancho disponible */
+  width: 100%;
+  /* Incluye el padding dentro del cálculo total del ancho de la barra */
   box-sizing: border-box;
 }
 
 .nav-links {
+  /* Activa el diseño flexible para los enlaces de navegación */
   display: flex;
+  /* Elimina los puntos o viñetas predeterminados de la lista */
   list-style: none;
+  /* Define una separación de 2.5rem entre cada elemento de la lista */
   gap: 2.5rem;
+  /* Elimina los márgenes predeterminados */
   margin: 0;
+  /* Elimina el relleno predeterminado de la lista */
   padding: 0;
 }
 
 .nav-links a {
-  font-size: 1.30rem;
+  /* Define el tamaño de fuente en 1.3rem */
+  font-size: 1.3rem;
+  /* Transforma todo el texto de los enlaces a letras mayúsculas */
   text-transform: uppercase;
+  /* Añade una separación sutil de 0.1rem entre las letras */
   letter-spacing: 0.1rem;
-  color: white;
+  /* Aplica el color de texto global mediante una variable */
+  color: var(--foreground);
+  /* Elimina el subrayado predeterminado de los enlaces */
   text-decoration: none;
+  /* Establece el grosor de fuente en negrita (700) */
   font-weight: 700;
+  /* Configura transiciones suaves para el color y la transformación al pasar el cursor */
   transition:
     color 0.3s ease,
     transform 0.3s ease;
 }
 
 .nav-links a:hover {
-  color: #facc15;
+  /* Cambia el color del texto al color primario de la marca al hacer hover */
+  color: var(--primary);
+  /* Aplica un zoom ligero (escala del 105%) al enlace al pasar el cursor */
   transform: scale(1.05);
 }
 
 .icon-img {
+  /* Establece un ancho fijo de 8rem para la imagen del logotipo/icono */
   width: 8rem;
+  /* Ajusta la altura de forma automática para mantener la proporción original */
   height: auto;
 }
 
+/* ----------------------------------------- */
+/* Media Query para pantallas pequeñas de hasta 639px (Móviles) */
+/* ----------------------------------------- */
+
 @media (max-width: 639px) {
   .navbar {
+    /* Reduce el relleno interno de la barra para optimizar espacio en móviles */
     padding: 0.75rem 1rem;
+    /* Reduce el espacio entre los elementos de la barra */
     gap: 0.5rem;
   }
 
   .nav-links {
+    /* Reduce la separación entre los enlaces de navegación a 0.75rem */
     gap: 0.75rem;
+    /* Evita que los enlaces salten de línea (fuerza una sola línea horizontal) */
     flex-wrap: nowrap;
   }
 
   .nav-links a {
+    /* Reduce el tamaño del texto a 0.8rem para que quepan todos los enlaces en pantallas pequeñas */
     font-size: 0.8rem;
+    /* Reduce el espaciado entre letras */
     letter-spacing: 0.03rem;
   }
 
   .icon-img {
+    /* Reduce el ancho del logotipo a 1.8rem para ajustarlo a la barra móvil */
     width: 1.8rem;
     height: auto;
   }
 }
 
+/* ----------------------------------------- */
+/* Estados de la barra de navegación (Scroll) */
+/* ----------------------------------------- */
 
-/* ===== Estado inicial ===== */
+/* ===== Estado inicial (arriba del todo) ===== */
 .navbar-top {
+  /* Fondo semitransparente oscuro con un 35% de opacidad */
   background-color: rgba(0, 0, 0, 0.35);
+  /* Aplica un efecto de desenfoque de 2 píxeles al fondo detrás de la barra */
   backdrop-filter: blur(2px);
-  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+  /* Configura transiciones suaves para los cambios de color de fondo, blur y sombra */
+  transition:
+    background-color 0.3s ease,
+    backdrop-filter 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* ===== Cuando haces scroll ===== */
+/* ===== Cuando haces scroll (barra fija o desplazada) ===== */
 .navbar-scrolled {
+  /* Oscurece el fondo de la barra de navegación aumentando la opacidad al 82% */
   background-color: rgba(0, 0, 0, 0.82);
+  /* Incrementa el desenfoque del fondo a 10 píxeles para mayor legibilidad */
   backdrop-filter: blur(10px);
+  /* Proyecta una sombra oscura y difuminada debajo de la barra */
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+  /* Configura transiciones fluidas */
+  transition:
+    background-color 0.3s ease,
+    backdrop-filter 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* ===== Línea animada debajo de los enlaces ===== */
+/* ----------------------------------------- */
+/* Efecto de línea animada debajo de los enlaces */
+/* ----------------------------------------- */
+
 .nav-links a {
+  /* Establece posición relativa para servir de referencia al pseudo-elemento absoluto de la línea */
   position: relative;
 }
 
 .nav-links a::after {
-  content: '';
+  /* Genera un pseudo-elemento decorativo vacío debajo del texto */
+  content: "";
+  /* Lo posiciona de manera absoluta alineado a la izquierda en la parte inferior */
   position: absolute;
   left: 0;
   bottom: -6px;
+  /* Ancho inicial de 0 para que la línea no sea visible por defecto */
   width: 0;
+  /* Altura de 2 píxeles para el grosor de la línea */
   height: 2px;
-  background: #facc15;
+  /* Rellena la línea con el color primario de la marca */
+  background: var(--primary);
+  /* Configura una transición suave para la expansión del ancho de la línea */
   transition: width 0.3s ease;
 }
 
 .nav-links a:hover::after {
+  /* Expande la línea decorativa hasta ocupar el 100% del ancho del enlace al pasar el cursor */
   width: 100%;
 }

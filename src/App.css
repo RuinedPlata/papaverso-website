@@ -1,44 +1,72 @@
 @font-face {
+  /* Define y registra una fuente tipográfica personalizada llamada "Hortensia" */
   font-family: "Hortensia";
+  /* Especifica la ruta al archivo de fuente TTF y su formato estándar TrueType */
   src: url("./assets/Hortensia.ttf") format("truetype");
+  /* Define el peso normal para esta variante de la fuente */
   font-weight: normal;
+  /* Define el estilo normal (no cursiva) */
   font-style: normal;
 }
 
 html,
 body {
+  /* Elimina todos los márgenes externos predeterminados del navegador */
   margin: 0;
+  /* Elimina el relleno interno predeterminado */
   padding: 0;
+  /* Habilita el desplazamiento suave y fluido al hacer clic en enlaces internos o anchors */
   scroll-behavior: smooth;
 }
 
-/* Fondo principal del hero */
+/* ----------------------------------------- */
+/* Fondo principal de la sección Hero */
+/* ----------------------------------------- */
+
 .contenedor-principal {
+  /* Establece posición relativa para servir de contenedor de referencia a los elementos absolutos hijos */
   position: relative;
+  /* Oculta cualquier contenido o desbordamiento que rebase los límites del contenedor */
   overflow: hidden;
+  /* Define una altura mínima equivalente al 100% de la ventana visible */
   min-height: 100vh;
 }
 
 .contenedor-principal::before {
+  /* Genera un pseudo-elemento decorativo vacío para el fondo */
   content: "";
+  /* Lo posiciona de manera absoluta cubriendo el área del contenedor */
   position: absolute;
+  /* Extiende el pseudo-elemento un 15% más allá de los bordes para evitar bordes blancos al aplicar el desenfoque */
   inset: -15%;
+  /* Define la imagen de fondo espacial de la marca */
   background-image: url("./assets/fondoespacial.png");
+  /* Escala la imagen para que cubra todo el fondo sin deformarse */
   background-size: cover;
+  /* Centra la imagen de fondo en el contenedor */
   background-position: center;
+  /* Evita que la imagen se repita en mosaico */
   background-repeat: no-repeat;
+  /* Aplica un efecto de desenfoque de 12 píxeles al fondo espacial */
   filter: blur(12px);
+  /* Escala ligeramente la imagen un 5% para compensar los recortes del blur */
   transform: scale(1.05);
+  /* Envía el fondo detrás de todo el contenido principal de la sección */
   z-index: -1;
 }
 
-/* Partículas flotantes */
+/* ----------------------------------------- */
+/* Animación de partículas flotantes */
+/* ----------------------------------------- */
+
 @keyframes floatParticle {
+  /* Estado inicial y final: sin desplazamiento vertical y con una opacidad baja del 25% */
   0%,
   100% {
     transform: translateY(0px);
     opacity: 0.25;
   }
+  /* Punto medio de la animación: sube 16 píxeles y aumenta su visibilidad al 60% */
   50% {
     transform: translateY(-16px);
     opacity: 0.6;
@@ -46,18 +74,26 @@ body {
 }
 
 .particle {
+  /* Aplica la animación de flotación infinita con una duración de 6 segundos y aceleración suave */
   animation: floatParticle 6s ease-in-out infinite;
 }
 
+/* ----------------------------------------- */
+/* Animación de aparición ascendente (Fade Up) */
+/* ----------------------------------------- */
+
 @keyframes fadeUp {
   to {
+    /* Hace que el elemento sea completamente visible y regrese a su posición original */
     opacity: 1;
     transform: translateY(0);
   }
 }
 
 .fade-up {
+  /* Inicializa el elemento con opacidad 0 y desplazado 30 píxeles hacia abajo */
   opacity: 0;
   transform: translateY(30px);
+  /* Ejecuta la animación fadeUp durante 0.8 segundos y mantiene el estado final al terminar */
   animation: fadeUp 0.8s ease forwards;
 }

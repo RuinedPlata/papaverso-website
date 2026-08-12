@@ -1,42 +1,61 @@
 .about {
-  /* Ruta de la imagen */
+  /* Define la ruta del archivo de imagen que se usará como fondo de la sección */
   background-image: url("../assets/fondo2.jpg");
-  /*Imagen cubra toda la pantalla*/
+  /* Hace que la imagen de fondo se escale para cubrir todo el ancho y alto del contenedor sin deformarse */
   background-size: cover;
-  /*Imagen no se repite si la pantalla es grande*/
+  /* Evita que la imagen de fondo se repita en mosaico si la pantalla es más grande que ella */
   background-repeat: no-repeat;
-  /*Imagen fija al hacer scroll*/
+  /* Fija la imagen de fondo en la ventana para que cree un efecto de desplazamiento (parallax) al hacer scroll */
   background-attachment: fixed;
-  /*Centra la imagen*/
+  /* Centra la imagen horizontal y verticalmente dentro de su contenedor */
   background-position: center;
-  /*Altura minima de la ventana*/
+  /* Establece una altura mínima equivalente al 100% de la altura visible de la pantalla */
   min-height: 100vh;
+  /* Asegura que el contenedor ocupe todo el ancho disponible (100% de su padre) */
   width: 100%;
 }
 .about-container {
+  /* Define un diseño de cuadrícula con 2 columnas de igual tamaño (1 fracción cada una) */
   grid-template-columns: 1fr 1fr;
+  /* Activa el modelo de diseño de cuadrícula (Grid) para este contenedor */
   display: grid;
+  /* Distribuye los elementos dejando el máximo espacio posible entre ellos */
   justify-content: space-between;
-  padding-top: 18rem; /* Para evitar que la navbar fije oculte el contenido */
+  /* Añade un espacio superior grande para evitar que la barra de navegación fija oculte el contenido */
+  padding-top: 18rem;
+  /* Define una separación o espacio de 20rem entre los elementos de la cuadrícula */
   gap: 20rem;
 }
 
 .about-image img {
+  /* Establece una altura mínima de 400 píxeles para la imagen */
   min-height: 400px;
+  /* Hace que la imagen ocupe el 100% del ancho de su contenedor asignado */
   width: 100%;
+  /* Redondea las esquinas de la imagen con un radio de 18 píxeles */
   border-radius: 18px;
+  /* Ajusta cómo se recorta la imagen para llenar su contenedor manteniendo sus proporciones */
   object-fit: cover;
+  /* Proyecta una sombra difuminada y elegante alrededor de la imagen */
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  /* Separa la imagen 3rem hacia la derecha desde su posición original */
   margin-left: 3rem;
 }
 
 .about-content h2 {
+  /* Asigna la familia tipográfica personalizada "Hortensia" con respaldo de serif */
   font-family: "Hortensia", serif;
+  /* Elimina todos los márgenes externos por defecto del título */
   margin: 0;
+  /* Define un tamaño de fuente grande de 3rem */
   font-size: 3rem;
+  /* Establece el grosor de la fuente en negrita pesada (700) */
   font-weight: 700;
+  /* Añade un margen inferior de 1rem para separarlo de los siguientes elementos */
   margin-bottom: 1rem;
-  color: white;
+  /* Establece el color del texto utilizando una variable CSS global del tema */
+  color: var(--foreground);
+  /* Crea un contorno de texto negro simulado desplazando sombras en las 4 esquinas diagonales */
   text-shadow:
     -2px -2px 0 #000,
     2px -2px 0 #000,
@@ -45,13 +64,21 @@
 }
 
 .about-content p {
+  /* Asigna la tipografía personalizada "Hortensia" con respaldo serif */
   font-family: "Hortensia", serif;
+  /* Establece un tamaño de fuente de 1.5rem para el párrafo */
   font-size: 1.5rem;
+  /* Elimina los márgenes predeterminados del navegador */
   margin: 0;
+  /* Aumenta el interlineado a 1.7 para mejorar la legibilidad del texto */
   line-height: 1.7;
-  color: white;
+  /* Aplica el color de texto principal definido en las variables del sistema */
+  color: var(--foreground);
+  /* Deja un margen inferior de 2rem para separar el párrafo de otros bloques */
   margin-bottom: 2rem;
+  /* Define un grosor de fuente en negrita (700) */
   font-weight: 700;
+  /* Dibuja un contorno negro alrededor de las letras con sombras múltiples */
   text-shadow:
     -2px -2px 0 #000,
     2px -2px 0 #000,
@@ -60,69 +87,110 @@
 }
 
 .about-features {
+  /* Activa el modelo de diseño flexible (Flexbox) */
   display: flex;
+  /* Organiza los elementos hijos en una fila horizontal */
   flex-direction: row;
+  /* Deja un espacio uniforme de 1rem entre cada elemento interno */
   gap: 1rem;
+  /* Agrega un margen inferior de 3rem al contenedor de características */
   margin-bottom: 3rem;
 }
 
 .about-features div {
+  /* Asigna la tipografía "Hortensia" a los elementos de características */
   font-family: "Hortensia", serif;
+  /* Define el tamaño del texto en 1.2rem */
   font-size: 1.2rem;
+  /* Limpia cualquier margen por defecto */
   margin: 0;
+  /* Configura la altura de línea en 1.7 */
   line-height: 1.7;
-  color: white;
-  background: black;
+  /* Establece el color del texto usando una variable para el color de primer plano principal */
+  color: var(--primary-foreground);
+  /* Define el color de fondo de las etiquetas usando una variable de color primario */
+  background: var(--primary);
+  /* Agrega relleno interno: 0.9rem arriba/abajo y 1.2rem a los lados */
   padding: 0.9rem 1.2rem;
+  /* Redondea las esquinas de cada caja de característica con 12 píxeles */
   border-radius: 12px;
+  /* Aplica un grosor de fuente en negrita (700) */
   font-weight: 700;
 }
 
-/* Mobile */
+/* ----------------------------------------- */
+/* Media Query para pantallas móviles (hasta 1000px) */
+/* ----------------------------------------- */
 
 @media (max-width: 1000px) {
   .about-container {
+    /* Cambia la cuadrícula a un contenedor flexible para apilar elementos */
     display: flex;
+    /* Alinea los elementos hijos al inicio del contenedor principal */
     justify-content: flex-start;
+    /* Cambia la dirección de los elementos a columna (uno debajo de otro) */
     flex-direction: column;
+    /* Incluye el padding y border dentro del cálculo total del ancho y alto */
     box-sizing: border-box;
+    /* Centra los elementos hijos horizontalmente dentro del contenedor */
     align-items: center;
+    /* Hace que la altura sea automática según el contenido que tenga dentro */
     height: auto;
+    /* Elimina restricciones de altura mínima para adaptarse limpiamente */
     min-height: auto;
+    /* Establece un espacio de separación vertical de 2rem entre los elementos apilados */
     gap: 2rem;
   }
   .about-image {
+    /* Define una altura mínima reducida para dispositivos móviles */
     min-height: 100px;
+    /* Reduce el ancho de la imagen al 75% para que no ocupe toda la pantalla a los lados */
     width: 75%;
-    aling-items: center;
-
+    /* Nota: 'aling-items' tiene un pequeño error tipográfico en el código original (debería ser align-items) */
+    align-items: center;
+    /* Redondea las esquinas de la caja de la imagen con 18 píxeles */
     border-radius: 18px;
+    /* Ajusta el contenido visual manteniendo el recorte correcto de la imagen */
     object-fit: cover;
+    /* Aplica una sombra sutil adaptada a la vista móvil */
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-
+    /* Añade un pequeño margen superior de 1rem */
     margin-top: 1rem;
+    /* Elimina el margen inferior */
     margin-bottom: 0rem;
   }
 
   .about-content h2 {
+    /* Reduce ligeramente el tamaño del título principal para pantallas pequeñas (2.5rem) */
     font-size: 2.5rem;
+    /* Centra el texto del título horizontalmente */
     text-align: center;
+    /* Elimina el margen superior en dispositivos móviles */
     margin-top: 0rem;
   }
 
   .about-content p {
+    /* Mantiene un tamaño de 1.5rem para el párrafo en móviles */
     font-size: 1.5rem;
+    /* Centra el texto del párrafo para un mejor diseño estético móvil */
     text-align: center;
+    /* Añade un margen superior de 1rem */
     margin-top: 1rem;
   }
 
   .about-features {
+    /* Hace que el contenedor de características ocupe todo el ancho disponible */
     width: 100%;
+    /* Centra las características horizontalmente dentro de su contenedor */
     justify-content: center;
+    /* Asegura el comportamiento en fila flexible */
     display: flex;
     flex-direction: row;
+    /* Mantiene un espacio de 1rem entre los elementos internos */
     gap: 1rem;
+    /* Agrega un margen superior de 2rem */
     margin-top: 2rem;
+    /* Establece un margen inferior de 3rem para separar del final de la sección */
     margin-bottom: 3rem;
   }
 }

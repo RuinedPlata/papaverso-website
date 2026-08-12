@@ -1,153 +1,245 @@
 @font-face {
+  /* Define y registra una fuente tipográfica personalizada llamada "Didot" */
   font-family: "Didot";
+  /* Especifica la ruta relativa al archivo de la fuente y su formato estándar TrueType */
   src: url("../assets/Didot.ttf") format("truetype");
+  /* Define el peso normal para esta variante de la fuente */
   font-weight: normal;
+  /* Define el estilo normal (no cursiva) */
   font-style: normal;
 }
+
 .menu {
+  /* Añade un relleno interno de 8rem arriba/abajo y 1.5rem a los lados */
   padding: 8rem 1.5rem;
-  color: #fff;
-  /* Ruta de la imagen */
+  /* Aplica el color de texto predeterminado usando una variable del sistema */
+  color: var(--foreground);
+  /* Define una imagen de fondo difuminada para la sección del menú */
   background-image: url("../assets/fondopapaversodesenfocado.png");
-  /*Imagen cubra toda la pantalla*/
+  /* Escala la imagen para que cubra todo el ancho y alto del contenedor */
   background-size: cover;
-  /*Imagen no se repite si la pantalla es grande*/
+  /* Evita que la imagen de fondo se repita en mosaico */
   background-repeat: no-repeat;
-  /*Imagen fija al hacer scroll*/
+  /* Fija la imagen de fondo para crear un efecto estático al hacer scroll (parallax) */
   background-attachment: fixed;
-  /*Centra la imagen*/
+  /* Centra la imagen de fondo en el contenedor */
   background-position: center;
-  /*Altura minima de la ventana*/
+  /* Establece una altura mínima del 100% de la ventana visible */
   min-height: 100vh;
+  /* Hace que ocupe todo el ancho disponible */
   width: 100%;
 }
+
 .menu-title {
+  /* Asigna la tipografía personalizada "Didot" con respaldo serif */
   font-family: "Didot", serif;
+  /* Centra el texto del título horizontalmente */
   text-align: center;
+  /* Añade un espacio superior de 8rem */
   margin-top: 8rem;
+  /* Deja un espacio inferior de 3rem */
   margin-bottom: 3rem;
+  /* (Nota: sobrescrito abajo) Establece el grosor normal */
   font-weight: normal;
+  /* Define un tamaño de fuente muy grande (5rem) para destacar la sección */
   font-size: 5rem;
+  /* Establece un grosor de fuente en negrita pesada (700) */
   font-weight: 700;
-  color: white;
+  /* Aplica el color del texto mediante una variable */
+  color: var(--foreground);
+  /* Dibuja un contorno negro alrededor de las letras con sombras múltiples en las esquinas */
   text-shadow:
     -2px -2px 0 #000,
     2px -2px 0 #000,
     -2px 2px 0 #000,
     2px 2px 0 #000;
 }
-.menu-card {
-  position: relative;
-  max-width: 1000px;
 
+.menu-card {
+  /* Posicionamiento relativo para permitir ubicar elementos absolutos dentro (como pseudo-elementos) */
+  position: relative;
+  /* Limita el ancho máximo de la tarjeta a 1000 píxeles */
+  max-width: 1000px;
+  /* Centra la tarjeta horizontalmente y deja 3rem de margen inferior */
   margin: 0 auto 3rem;
+  /* Activa el diseño de cuadrícula (Grid) */
   display: grid;
+  /* Define una separación de 1.8rem entre los elementos de la tarjeta */
   gap: 1.8rem;
-  background: rgba(17, 24, 39, 0.72);
-  border: 1px solid rgba(250, 204, 21, 0.08);
+  /* Crea un fondo translúcido mezclando un 80% de la variable de tarjeta con transparencia usando espacio de color oklab */
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  /* Añade un borde sutil con un 10% de opacidad del color primario de la marca */
+  border: 1px solid color-mix(in oklab, var(--primary) 10%, transparent);
+  /* Aplica un efecto de desenfoque de fondo estilo vidrio esmerilado (glassmorphism) */
   backdrop-filter: blur(10px);
+  /* Redondea las esquinas de la tarjeta con 28 píxeles */
   border-radius: 28px;
+  /* Oculta cualquier contenido que sobresalga de los bordes redondeados */
   overflow: hidden;
+  /* Proyecta una sombra profunda y oscura alrededor de la tarjeta */
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  /* Configura transiciones suaves para la transformación, sombra y color de borde */
   transition:
     transform 0.35s ease,
     box-shadow 0.35s ease,
     border-color 0.35s ease;
 }
+
 .menu-card::before {
+  /* Genera un pseudo-elemento decorativo vacío */
   content: "";
+  /* Lo posiciona de manera absoluta en la esquina superior izquierda de la tarjeta */
   position: absolute;
   inset: 0 auto auto 0;
+  /* Hace que ocupe todo el ancho de la tarjeta */
   width: 100%;
+  /* Define una altura de 1 píxel para simular una línea de brillo superior */
   height: 1px;
+  /* Crea un degradado lineal transparente que se ilumina con el color primario en el centro */
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(250, 204, 21, 0.7),
+    color-mix(in oklab, var(--primary) 70%, transparent),
     transparent
   );
+  /* Inicialmente oculta la línea decorativa con opacidad 0 */
   opacity: 0;
+  /* Suaviza la transición de aparición de la línea */
   transition: opacity 0.35s ease;
 }
+
 .menu-card:hover {
+  /* Eleva la tarjeta 8 píxeles hacia arriba al pasar el cursor sobre ella */
   transform: translateY(-8px);
-  border-color: rgba(250, 204, 21, 0.35);
-  box-shadow: 0 32px 70px rgba(250, 204, 21, 0.12);
+  /* Intensifica el borde con un 35% de opacidad del color primario al hacer hover */
+  border-color: color-mix(in oklab, var(--primary) 35%, transparent);
+  /* Proyecta una sombra más amplia y brillante teñida con el color primario de la marca */
+  box-shadow: 0 32px 70px color-mix(in oklab, var(--primary) 12%, transparent);
 }
+
 .menu-card:hover::before {
+  /* Hace visible la línea de brillo superior al pasar el cursor sobre la tarjeta */
   opacity: 1;
 }
+
 .menu-card img {
+  /* Hace que la imagen ocupe todo el ancho disponible */
   width: 100%;
+  /* Ajusta la altura de forma automática manteniendo la proporción */
   height: auto;
+  /* Define una altura máxima de 500 píxeles para que la imagen no sea demasiado alta */
   max-height: 500px;
+  /* Recorta la imagen para llenar su contenedor manteniendo la proporción (cover) */
   object-fit: cover;
+  /* Asegura que se comporte como un elemento de bloque */
   display: block;
+  /* Configura una transición suave de 0.5 segundos para efectos de zoom */
   transition: transform 0.5s ease;
 }
+
 .menu-card:hover img {
+  /* Aplica un zoom ligero (escala del 105%) a la imagen al pasar el cursor */
   transform: scale(1.05);
 }
+
 .menu-container {
+  /* Activa el diseño flexible en fila horizontal */
   display: flex;
   flex-direction: row;
+  /* Deja un espacio de 1.5rem entre los elementos internos */
   gap: 1.5rem;
+  /* Añade un relleno interno de 0.6rem */
   padding: 0.6rem;
 }
+
 .menu-info {
+  /* Asigna la tipografía personalizada "Didot" */
   font-family: "Didot", serif;
+  /* Organiza los elementos internos en una columna vertical con diseño flexible */
   display: flex;
   flex-direction: column;
+  /* Define un espacio de separación de 0.5rem entre los textos */
   gap: 0.5rem;
+  /* Establece un tamaño de fuente grande (3rem) */
   font-size: 3rem;
+  /* Define el grosor de la fuente en negrita pesada (700) */
   font-weight: 700;
+  /* Dibuja un contorno negro alrededor del texto usando sombras múltiples */
   text-shadow:
     -2px -2px 0 #000,
     2px -2px 0 #000,
     -2px 2px 0 #000,
     2px 2px 0 #000;
+  /* Ocupe todo el ancho disponible */
   width: 100%;
 }
+
 .menu-info li {
+  /* Asigna la tipografía "Didot" a los elementos de la lista */
   font-family: "Didot", serif;
+  /* Define un tamaño de fuente de 1.5rem para los detalles del menú */
   font-size: 1.5rem;
+  /* Establece un grosor de fuente ligero (300) para un contraste elegante */
   font-weight: 300;
-  color: white;
+  /* Aplica el color de texto predeterminado */
+  color: var(--foreground);
 }
+
 .prices {
+  /* Asigna la tipografía "Didot" a la sección de precios */
   font-family: "Didot", serif;
+  /* Define un tamaño de fuente de 1.5rem */
   font-size: 1.5rem;
+  /* Establece el grosor de la fuente en negrita (700) */
   font-weight: 700;
+  /* Organiza los elementos en una columna vertical flexible */
   display: flex;
   flex-direction: column;
-  color: white;
+  /* Aplica el color de texto global */
+  color: var(--foreground);
+  /* Alinea el texto de los precios hacia la izquierda */
   text-align: left;
+  /* Ocupe el 100% del ancho disponible */
   width: 100%;
+  /* Añade un margen inferior de 2rem */
   margin-bottom: 2rem;
 }
-.prices span {
-  font-family: "Didot", serif;
-  font-size: 1.5rem;
-  font-weight: 300;
-  color: white;
 
+.prices span {
+  /* Asigna la tipografía "Didot" a los textos internos de los precios */
+  font-family: "Didot", serif;
+  /* Define un tamaño de fuente de 1.5rem */
+  font-size: 1.5rem;
+  /* Establece un grosor de fuente ligero (300) */
+  font-weight: 300;
+  /* Aplica el color de texto predeterminado */
+  color: var(--foreground);
+  /* Dibuja un contorno negro alrededor de los números de precios con sombras múltiples */
   text-shadow:
     -2px -2px 0 #000,
     2px -2px 0 #000,
     -2px 2px 0 #000,
     2px 2px 0 #000;
 }
+
+/* ----------------------------------------- */
+/* Media Query para pantallas pequeñas de hasta 640px (Móviles) */
+/* ----------------------------------------- */
 
 @media (max-width: 640px) {
   .menu-card img {
-  width: 100%;
-  height: auto;
-  max-height: 240px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
+    /* Mantiene el ancho al 100% */
+    width: 100%;
+    height: auto;
+    /* Reduce la altura máxima de la imagen a 240 píxeles para adaptarla mejor a celulares */
+    max-height: 240px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
   }
 }
+
+/* (Bloque comentado de Media Query para pantallas de 768px en adelante) */
 /* @media (min-width: 768px) {
   .menu-card img {
     height: 100%;
