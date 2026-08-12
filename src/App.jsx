@@ -21,9 +21,7 @@ export default function App() {
       <header className="fixed top-0 left-0 z-50 w-full">
         
           <TopBar />
-          <div className="bg-black/70 backdrop-blur-md border-b border-white/10">
-            <NavBar />
-          </div>
+           <NavBar />
         
       </header>
 
@@ -31,7 +29,7 @@ export default function App() {
 
       {/* Inicio de la primera seccion */}
 
-      <main className="pt-32 sm:pt-28">
+      {/* <main className="pt-32 sm:pt-28"> */}
         <div className="contenedor-principal">
           <FadeInSection>
             <section id="inicio" className="sectioninicio">
@@ -136,7 +134,7 @@ export default function App() {
             <Contact> </Contact>{" "}
           </section>
         </FadeInSection>
-      </main>
+      {/* </main> */}
     </>
   );
 }

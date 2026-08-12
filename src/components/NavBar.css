@@ -59,3 +59,39 @@
     height: auto;
   }
 }
+
+
+/* ===== Estado inicial ===== */
+.navbar-top {
+  background-color: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== Cuando haces scroll ===== */
+.navbar-scrolled {
+  background-color: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== Línea animada debajo de los enlaces ===== */
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #facc15;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}

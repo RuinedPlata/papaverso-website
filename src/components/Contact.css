@@ -1,5 +1,6 @@
 .contact {
   padding: 8rem 1.5rem;
+
   color: #fff;
       /* Ruta de la imagen */
   background-image: url('../assets/contacto1.png');
@@ -138,6 +139,7 @@
   }
 
   .contact {
+
     text-align: left;
   }
 
@@ -151,7 +153,7 @@
   margin-bottom: 0.5rem;
   color: white;
   text-align: center;
-  margin-top: 3rem;
+  margin-top: 7rem;
 }
 
 }
