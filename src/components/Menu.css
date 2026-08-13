@@ -161,7 +161,7 @@
   /* Define un espacio de separación de 0.5rem entre los textos */
   gap: 0.5rem;
   /* Establece un tamaño de fuente grande (3rem) */
-  font-size: 3rem;
+  font-size: 4rem;
   /* Define el grosor de la fuente en negrita pesada (700) */
   font-weight: 700;
   /* Dibuja un contorno negro alrededor del texto usando sombras múltiples */
@@ -173,12 +173,15 @@
   /* Ocupe todo el ancho disponible */
   width: 100%;
 }
+.menu-info span{
+  font-size: 2.5rem;
+}
 
 .menu-info li {
   /* Asigna la tipografía "Didot" a los elementos de la lista */
   font-family: "Didot", serif;
   /* Define un tamaño de fuente de 1.5rem para los detalles del menú */
-  font-size: 1.5rem;
+  font-size: 2.5rem;
   /* Establece un grosor de fuente ligero (300) para un contraste elegante */
   font-weight: 300;
   /* Aplica el color de texto predeterminado */
@@ -189,7 +192,7 @@
   /* Asigna la tipografía "Didot" a la sección de precios */
   font-family: "Didot", serif;
   /* Define un tamaño de fuente de 1.5rem */
-  font-size: 1.5rem;
+  font-size: 2.5rem;
   /* Establece el grosor de la fuente en negrita (700) */
   font-weight: 700;
   /* Organiza los elementos en una columna vertical flexible */
@@ -209,7 +212,7 @@
   /* Asigna la tipografía "Didot" a los textos internos de los precios */
   font-family: "Didot", serif;
   /* Define un tamaño de fuente de 1.5rem */
-  font-size: 1.5rem;
+  font-size: 2.5rem;
   /* Establece un grosor de fuente ligero (300) */
   font-weight: 300;
   /* Aplica el color de texto predeterminado */
@@ -226,16 +229,26 @@
 /* Media Query para pantallas pequeñas de hasta 640px (Móviles) */
 /* ----------------------------------------- */
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .menu-card img {
-    /* Mantiene el ancho al 100% */
     width: 100%;
     height: auto;
-    /* Reduce la altura máxima de la imagen a 240 píxeles para adaptarla mejor a celulares */
-    max-height: 240px;
+    max-height: 220px;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s ease;
+  }
+
+  .menu-info{
+
+    font-size: 2rem !important;/* antes decía 5rem, era exagerado para el título */
+  }
+
+
+
+  .menu-info li,
+  .prices,
+  .prices span {
+    font-size: 1.5rem;     /* súbelo al tamaño que quieras */
   }
 }
 

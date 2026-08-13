@@ -70,7 +70,7 @@ export default function App() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.2 }}
-                  className="mb-4 inline-block rounded-full bg-primary/20 px-4 py-2 text-sm font-semibold text-primary"
+                  className="mb-4 mt-15 inline-block rounded-full bg-primary/20 px-4 py-2 text-lg font-semibold text-primary"
                 >
                   🍟 Las papas más perronas de Querétaro
                 </motion.span>
@@ -80,7 +80,7 @@ export default function App() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.7 }}
-                  className="text-5xl font-black text-foreground leading-tight sm:text-6xl lg:text-7xl"
+                  className="text-6xl font-black text-foreground leading-tight sm:text-9xl lg:text-7xl"
                 >
                   Papas que se antojan
                   <span className="block text-primary">
@@ -93,7 +93,7 @@ export default function App() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5, duration: 0.7 }}
-                  className="mt-6 text-lg text-muted-foreground sm:text-xl"
+                  className="mt-6 text-lg text-muted-foreground sm:text-6xl lg:text-3xl"
                 >
                   Papas premium, snacks y promociones. Pide por WhatsApp y
                   recíbelo rápido.
@@ -111,7 +111,7 @@ export default function App() {
                     href="https://wa.me/524421234567?text=Hola,%20quiero%20hacer%20un%20pedido"
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-xl bg-primary px-6 py-3 text-lg font-bold text-primary-foreground shadow-lg transition hover:scale-105 hover:opacity-90"
+                    className="rounded-xl bg-primary px-6 py-3 text-2xl font-bold text-primary-foreground shadow-lg transition hover:scale-105 hover:opacity-90 sm:text-5xl lg:text-2xl"
                   >
                     Pedir ahora
                   </a>
@@ -119,7 +119,7 @@ export default function App() {
                   {/* Botón de navegación interna para saltar a la sección del menú */}
                   <a
                     href="#menu"
-                    className="rounded-xl border border-border px-6 py-3 text-lg font-semibold text-foreground transition hover:border-primary hover:text-primary"
+                    className="rounded-xl border border-border px-6 py-3 text-2xl font-semibold text-foreground transition hover:border-primary hover:text-primary sm:text-5xl lg:text-2xl"
                   >
                     Ver menú
                   </a>
